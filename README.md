@@ -16,3 +16,21 @@ git submodule add https://github.com/你的用户名/cursor-skills.git .cursor/s
 # 克隆项目后初始化 submodule
 git submodule update --init --recursive
 ```
+
+## 推送到远程仓库
+
+首次将 cursor-skills 推送到 GitHub/GitLab 时：
+
+```bash
+cd cursor-skills
+git remote add origin https://github.com/你的用户名/cursor-skills.git
+git push -u origin main
+```
+
+然后在 clever-tour 中更新 submodule 的远程 URL：
+
+```bash
+cd clever-tour
+git config submodule..cursor/skills.url https://github.com/你的用户名/cursor-skills.git
+git submodule sync
+```
